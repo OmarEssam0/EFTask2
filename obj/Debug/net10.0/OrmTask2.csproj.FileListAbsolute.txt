@@ -153,3 +153,4 @@ C:\eraa soft .net course\assignment\OrmTask2\OrmTask2\obj\Debug\net10.0\refint\O
 C:\eraa soft .net course\assignment\OrmTask2\OrmTask2\obj\Debug\net10.0\OrmTask2.pdb
 C:\eraa soft .net course\assignment\OrmTask2\OrmTask2\obj\Debug\net10.0\OrmTask2.genruntimeconfig.cache
 C:\eraa soft .net course\assignment\OrmTask2\OrmTask2\obj\Debug\net10.0\ref\OrmTask2.dll
+C:\eraa soft .net course\assignment\OrmTask2\OrmTask2\obj\Debug\net10.0\OrmTask2.sourcelink.json

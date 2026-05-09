@@ -1,8 +1,12 @@
-﻿using OrmTask2.DataAccess;
+﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using OrmTask2.DataAccess;
 using OrmTask2.Models;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Metrics;
+using System.Numerics;
+using System.Threading;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OrmTask2
@@ -43,28 +47,160 @@ namespace OrmTask2
 
             //4 - Count the total number of orders per store.
 
-            //var stores = _context.Stores.AsQueryable();
+            //var stores = _context.Orders.GroupBy(s => s.Store.StoreName).Select(s => new
+            //{
+            //    s.Key,
+            //    Count = s.Count()
+            //});
 
-            //foreach (var store in stores) {
-            //    Console.WriteLine($"{store.StoreName}");
+            //foreach (var store in stores)
+            //{
+            //    Console.WriteLine($"{store.Key}  , {store.Count}");
             //}
 
-            //var orders = _context.Orders.AsQueryable();
-            ////orders = _context.Orders.Where(o => o.Store.StoreName == "Santa Cruz Bikes");
-            ////orders = _context.Orders.Where(o => o.Store.StoreName == "Baldwin Bikes");
-            //orders = _context.Orders.Where(o => o.Store.StoreName == "Rowlett Bikes");
-
-            //Console.WriteLine(orders.Count());
 
             //5 - List all orders that have not been shipped yet(shipped_date is null).
 
-            var orders = _context.Orders.AsQueryable();
+            //var orders = _context.Orders.AsQueryable();
 
-            orders = _context.Orders.Where(o => o.ShippedDate == null );
+            //orders = _context.Orders.Where(o => o.ShippedDate == null);
 
-            foreach (var order in orders)
-            {
-                Console.WriteLine($"{order.OrderDate}");
+            //foreach (var order in orders)
+            //{
+            //    Console.WriteLine($"{order.OrderDate}");
+            //}
+
+
+
+            //6 - Display each customer’s full name and the number of orders they have placed.
+
+            //var customers = _context.Orders
+            //    .GroupBy(o => new
+            //    {
+            //        o.CustomerId,
+            //        o.Customer!.FirstName,
+            //        o.Customer!.LastName,
+
+            //    }).Select(o => new
+            //    {
+            //       fullName =  o.Key.FirstName +" "+ o.Key.LastName,
+            //        Count = o.Count()
+            //    });
+
+            //foreach (var customer in customers) {
+            //    Console.WriteLine($"{customer.fullName} , {customer.Count}");
+            //}
+
+
+            //7 - List all products that have never been ordered(not found in order_items).
+
+            //var orders = _context.OrderItems.GroupBy(p => new
+            //{
+            //    p.ProductId,
+            //    p.Product.ProductName,
+
+            //}).Select(
+            //    p => new
+            //    {
+
+            //    }
+            //    );
+
+            //8 - Display products that have a quantity of less than 5 in any store stock.
+
+
+            //var orders = _context.OrderItems.GroupBy(p => new
+            //{
+            //    p.ProductId,
+            //    p.Product.ProductName,
+            //    p.Quantity,
+
+            //}).Select(x => new
+            //{
+            //    x.Key.ProductName,
+            //    x.Key.ProductId,
+            //    x.Key.Quantity,
+            //}).Where(o => o.Quantity < 5 );
+
+
+            //foreach (var item in orders) {
+            //    Console.WriteLine($"pName = {item.ProductId } , quantity = {item.Quantity}");
+            //}
+
+
+            //9 - Retrieve the first product from the products table.
+
+            //var product = _context.Products.FirstOrDefault();
+
+            //Console.WriteLine($"{product.ProductName }");
+
+            //10 - Retrieve all products from the products table with a certain model year.
+
+            //var product = _context.Products.AsQueryable().Where(p => p.ModelYear == 2019);
+
+            //foreach (var item in product) {
+            //    Console.WriteLine($"{item.ProductName} {item.ModelYear}");
+            //}
+
+
+            //11 - Display each product with the number of times it was ordered.
+
+            //var orders = _context.OrderItems.GroupBy(p => new
+            //{
+            //    p.ProductId,
+            //    p.Product.ProductName,
+            //    p.Quantity,
+
+            //}).Select(x => new
+            //{
+            //    x.Key.ProductName,
+            //    x.Key.ProductId,
+            //    x.Key.Quantity,
+            //});
+
+
+            //foreach (var item in orders)
+            //{
+            //    Console.WriteLine($"pName = {item.ProductId} , quantity = {item.Quantity}");
+            //}
+
+            //12 - Count the number of products in a specific category.
+
+            //var cat = _context.Products.GroupBy(c => new
+            //{
+            //    c.Category.CategoryName,
+            //    //c.ProductId
+            //}).Select(x => new
+            //{
+            //    //x.Key.ProductId,
+            //    x.Key.CategoryName,
+            //    Count = x.Count()
+            //});
+
+
+            //foreach (var item in cat)
+            //{
+            //    Console.WriteLine($" cat = {item.CategoryName} , count = {item.Count}");
+            //}
+
+
+            //13 - Calculate the average list price of products.
+
+
+            //var avg = _context.Products
+            //    .Average(p => p.ListPrice);
+
+            //Console.WriteLine(avg);
+
+
+            //14 - Retrieve a specific product from the products table by ID.
+
+            var p = _context.Products.AsQueryable().Where(p => p.ProductId == 1);
+
+
+            foreach (var product in p) {
+
+                Console.WriteLine(product.ProductId);
             }
         }
     }

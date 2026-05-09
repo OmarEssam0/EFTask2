@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OrmTask2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3296cf373fe58f75f1763b26263081a21f40090")]
 [assembly: System.Reflection.AssemblyProductAttribute("OrmTask2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OrmTask2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
