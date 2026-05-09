@@ -195,13 +195,88 @@ namespace OrmTask2
 
             //14 - Retrieve a specific product from the products table by ID.
 
-            var p = _context.Products.AsQueryable().Where(p => p.ProductId == 1);
+            //var p = _context.Products.AsQueryable().Where(p => p.ProductId == 1);
 
 
-            foreach (var product in p) {
+            //foreach (var product in p) {
 
-                Console.WriteLine(product.ProductId);
-            }
+            //    Console.WriteLine(product.ProductId);
+            //}
+
+            //15 - List all products that were ordered with a quantity greater than 3 in any order.
+            //var product = products.Join(
+            // _context.OrderItems,
+            // p => p.ProductId,
+            //oi => oi.ProductId,
+            //(p, oi) => new { p, oi }
+            // )
+            //.Where(x => x.oi.Quantity > 3).Select(x => x.p);
+
+            //foreach (var p in product)
+            //{
+            //    Console.WriteLine($"{p.ProductId} - {p.ProductName}");
+            //}
+
+            //16- Display each staff member’s name and how many orders they processed.
+            //var staffOrders = _context.Staffs.Select(s => new
+            //{
+            //    FullName = s.FirstName + " " + s.LastName,
+            //    OrdersCount = s.Orders.Count()
+            //});
+
+            //foreach (var item in staffOrders)
+            //{
+            //    Console.WriteLine($"{item.FullName} - Orders Processed: {item.OrdersCount}");
+            //}
+            //17- List active staff members only (active = true) along with their phone numbers.
+            //var activeStaff = _context.Staffs.Where(s => s.Active == true).Select(s => new
+            //{
+            //    FullName = s.FirstName + " " + s.LastName,
+            //    Phone = s.Phone
+            //});
+
+
+            //foreach (var staff in activeStaff)
+            //{
+            //    Console.WriteLine($"{staff.FullName} - {staff.Phone}");
+            //}
+
+            //18- List all products with their brand name and category name.
+            //var product = products.Include(p => p.Brand).Include(p => p.Category).Select(p => new
+            //{
+            //    ProductName = p.ProductName,
+            //    BrandName = p.Brand.BrandName,
+            //    CategoryName = p.Category.CategoryName
+            //});
+
+            //foreach (var p in product)
+            //{
+            //    Console.WriteLine($"{p.ProductName} - {p.BrandName} - {p.CategoryName}");
+            //}
+
+
+            //19- Retrieve orders that are completed.
+            //var orders = _context.Orders.Where(o => o.OrderStatus== "Completed")
+
+            //foreach (var o in orders)
+            //{
+            //    Console.WriteLine($"{o.OrderId} - {o.OrderDate} - {o.OrderStatus}");
+            //}
+
+             //20- List each product with the total quantity sold (sum of quantity from order_items).
+            //var product = products.GroupJoin(
+            //    _context.OrderItems,
+            //   p => p.ProductId,
+            //  oi => oi.ProductId,
+            //  (p, orderItems) => new
+            //  {
+            //      ProductName = p.ProductName,
+            //      TotalQuantity = orderItems.Sum(x => (int?)x.Quantity) ?? 0
+            //  });
+            //foreach (var item in product)
+            //{
+            //    Console.WriteLine($"{item.ProductName} - Total Quantity Sold: {item.TotalQuantity}");
+            //}
         }
     }
 }
